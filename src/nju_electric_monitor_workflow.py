@@ -405,7 +405,7 @@ class NJUElectricMonitor:
     def _account_login_fields(self, driver):
         """只返回同一账号表单内可编辑的两个控件。"""
         for password in driver.find_elements(By.CSS_SELECTOR, 'form input#password[type="password"]'):
-            if not self._editable(password):
+            if not (password.is_displayed() and password.is_enabled()):
                 continue
             form = password.find_element(By.XPATH, "ancestor::form[1]")
             for username in form.find_elements(By.CSS_SELECTOR, "input#username"):
@@ -447,6 +447,8 @@ class NJUElectricMonitor:
             username, password = self.wait.until(self._account_login_fields)
             username.clear()
             username.send_keys(self.username)
+            password.click()  # 登录页在密码框获得焦点后解除初始只读状态
+            self.wait.until(lambda _: self._editable(password))
             password.clear()
             password.send_keys(self.password)
             return True
