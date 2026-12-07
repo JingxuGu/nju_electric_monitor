@@ -7,3 +7,12 @@
 2026-12-07 08:48:02,434 - INFO - 正在打开页面: https://epay.nju.edu.cn/epay/h5/nju/electric/index
 2026-12-07 08:48:34,283 - WARNING - 账号登录表单未就绪：用户名或密码框不可编辑
 2026-12-07 08:48:34,283 - ERROR - 登录表单加载失败
+2026-12-07 08:52:43,210 - INFO - Matplotlib 字体设置：使用回退字体列表，首选可用字体: Noto Sans CJK SC
+2026-12-07 08:52:44,892 - INFO - 使用指定 ChromeDriver: /usr/bin/chromedriver
+2026-12-07 08:52:44,962 - INFO - ddddocr 识别器初始化成功
+2026-12-07 08:52:45,091 - INFO - captcha-recognizer 滑块识别模型初始化成功
+2026-12-07 08:52:45,091 - INFO - 开始南京大学电费监控流程（自动无头模式）
+2026-12-07 08:52:45,091 - INFO - 已初始化并清空验证码图片目录: /home/runner/work/nju_electric_monitor/nju_electric_monitor/src/../data/captcha_workflow
+2026-12-07 08:52:45,091 - INFO - 正在打开页面: https://epay.nju.edu.cn/epay/h5/nju/electric/index
+2026-12-07 08:53:16,889 - WARNING - 账号登录表单未就绪：用户名或密码框不可编辑
+2026-12-07 08:53:16,889 - ERROR - 登录表单加载失败
