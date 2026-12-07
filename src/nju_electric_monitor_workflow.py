@@ -438,7 +438,13 @@ class NJUElectricMonitor:
             self.wait.until(select_account_form)
             return True
         except TimeoutException:
-            self.logger.warning("账号登录表单未就绪：用户名或密码框不可编辑")
+            from urllib.parse import urlsplit
+            self.logger.warning("登录页未就绪，主机=%s", urlsplit(self.driver.current_url).hostname)
+            for selector in ("form", "iframe", "input#username", "input#password",
+                             "input[type=password]", "#userNameLogin_a", "#pwdFromId"):
+                controls = self.driver.find_elements(By.CSS_SELECTOR, selector)
+                self.logger.warning("控件 %s 总数=%d 可见=%d", selector, len(controls),
+                                    sum(field.is_displayed() for field in controls))
             return False
 
     def fill_login_form(self):
