@@ -402,51 +402,58 @@ class NJUElectricMonitor:
                 self.logger.warning("非交互环境且未提供密码，无法继续")
                 return
     
+    def _account_login_fields(self, driver):
+        """只返回同一账号表单内可编辑的两个控件。"""
+        for password in driver.find_elements(By.CSS_SELECTOR, 'form input#password[type="password"]'):
+            if not self._editable(password):
+                continue
+            form = password.find_element(By.XPATH, "ancestor::form[1]")
+            for username in form.find_elements(By.CSS_SELECTOR, "input#username"):
+                if self._editable(username):
+                    return username, password
+        return False
+
+    @staticmethod
+    def _editable(field):
+        return field.is_displayed() and field.is_enabled() and field.get_dom_attribute("readonly") is None
+
     def wait_for_login_form(self):
-        """等待登录表单加载"""
+        """切换到账号登录，并等待用户名、密码框就绪。"""
+        switched = False
+
+        def select_account_form(driver):
+            nonlocal switched
+            fields = self._account_login_fields(driver)
+            if fields:
+                return fields
+            if not switched:
+                for tab in driver.find_elements(By.ID, "userNameLogin_a"):
+                    if tab.is_displayed() and tab.is_enabled():
+                        tab.click()
+                        switched = True
+                        break
+            return False
+
         try:
-            self.logger.info("等待登录表单加载...")
-            # 等待用户名输入框出现
-            username_input = self.wait.until(
-                EC.presence_of_element_located((By.ID, "username"))
-            )
-            self.logger.info("登录表单已加载")
+            self.wait.until(select_account_form)
             return True
         except TimeoutException:
-            self.logger.warning("登录表单加载超时")
+            self.logger.warning("账号登录表单未就绪：用户名或密码框不可编辑")
             return False
-    
+
     def fill_login_form(self):
-        """填写登录表单"""
+        """填写已显示的账号表单。"""
         try:
-            self.logger.info("开始填写登录表单...")
-            
-            # 填写用户名 - 使用精确的ID选择器
-            try:
-                username_input = self.driver.find_element(By.ID, "username")
-                username_input.clear()
-                username_input.send_keys(self.username)
-                self.logger.info("用户名填写完成")
-            except NoSuchElementException:
-                self.logger.error("未找到用户名输入框")
-                return False
-            
-            # 填写密码 - 使用精确的ID选择器
-            try:
-                password_input = self.driver.find_element(By.ID, "password")
-                password_input.clear()
-                password_input.send_keys(self.password)
-                self.logger.info("密码填写完成")
-            except NoSuchElementException:
-                self.logger.error("未找到密码输入框")
-                return False
-            
+            username, password = self.wait.until(self._account_login_fields)
+            username.clear()
+            username.send_keys(self.username)
+            password.clear()
+            password.send_keys(self.password)
             return True
-            
         except Exception as e:
-            self.logger.error(f"填写登录表单时出错: {e}")
+            self.logger.error(f"填写账号登录表单失败: {type(e).__name__}")
             return False
-    
+
     def capture_captcha_image(self):
         """捕获验证码图片（直接截取页面元素）"""
         try:
