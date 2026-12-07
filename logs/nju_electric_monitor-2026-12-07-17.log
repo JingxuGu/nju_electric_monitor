@@ -1,0 +1,16 @@
+2026-12-07 09:43:43,307 - INFO - Matplotlib 字体设置：使用回退字体列表，首选可用字体: Noto Sans CJK SC
+2026-12-07 09:43:44,714 - INFO - 使用指定 ChromeDriver: /usr/bin/chromedriver
+2026-12-07 09:43:44,799 - INFO - ddddocr 识别器初始化成功
+2026-12-07 09:43:44,962 - INFO - captcha-recognizer 滑块识别模型初始化成功
+2026-12-07 09:43:44,963 - INFO - 开始南京大学电费监控流程（自动无头模式）
+2026-12-07 09:43:44,963 - INFO - 已初始化并清空验证码图片目录: /home/runner/work/nju_electric_monitor/nju_electric_monitor/src/../data/captcha_workflow
+2026-12-07 09:43:44,963 - INFO - 正在打开页面: https://epay.nju.edu.cn/epay/h5/nju/electric/index
+2026-12-07 09:44:16,984 - WARNING - 登录页未就绪，主机=authserver.nju.edu.cn
+2026-12-07 09:44:17,028 - WARNING - 控件 form 总数=6 可见=2
+2026-12-07 09:44:17,034 - WARNING - 控件 iframe 总数=0 可见=0
+2026-12-07 09:44:17,058 - WARNING - 控件 input#username 总数=3 可见=1
+2026-12-07 09:44:17,071 - WARNING - 控件 input#password 总数=1 可见=0
+2026-12-07 09:44:17,083 - WARNING - 控件 input[type=password] 总数=1 可见=0
+2026-12-07 09:44:17,089 - WARNING - 控件 #userNameLogin_a 总数=0 可见=0
+2026-12-07 09:44:17,100 - WARNING - 控件 #pwdFromId 总数=1 可见=0
+2026-12-07 09:44:17,100 - ERROR - 登录表单加载失败
